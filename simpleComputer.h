@@ -19,7 +19,8 @@ class SimpleComputer {
         int instructionCount; // keep track of the number of instructions in memory
         int nextSymbolAddr;
         int zeroFlag;
-        int overflowFlag;    
+        int overflowFlag;  
+        int lastExecutedInstr;  
         map<string, int> symbolTable; // symbol name -> index in memory
 
     public:
@@ -27,8 +28,10 @@ class SimpleComputer {
         int const MIN_INT = -2147483648;
 
         ~SimpleComputer();
-        void addInstruction(string instruction1, string instruction2);
+        void addInstruction(string instruction1, string instruction2, int size);
         string runInstruction();
+        void printState();
+        void printAllSourceCode();
         SimpleComputer(){
             zeroFlag = 0;
             overflowFlag = 0;
@@ -37,6 +40,7 @@ class SimpleComputer {
             nextSymbolAddr = 1023;
             accumulator = 0;
             programCounter = 0;
+            lastExecutedInstr = 0;
 
             for (int i = 0; i < 1024; i++) {
                 memory[i].data = 0;
@@ -50,6 +54,9 @@ class SimpleComputer {
         }
         int getInstructionCount() const {
             return instructionCount;
+        }
+        int getProgramCounter() const {
+            return programCounter;
         }
 
         int getZeroFlag() const {
